@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Clothing Product",
+  "description": "A schema for a clothing product that supports multiple variants.",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "The name of the clothing item"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description of the product"
+    },
+    "basePrice": {
+      "type": "number",
+      "minimum": 0,
+      "description": "The base price of the product before variant adjustments"
+    },
+    "images": {
+      "type": "array",
+      "description": "An array of image URLs representing the product",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "minItems": 1
+    },
+    "variants": {
+      "type": "array",
+      "description": "An array of available product variants (e.g., sizes and colors)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "size": {
+            "type": "string",
+            "enum": ["XS", "S", "M", "L", "XL", "XXL"],
+            "description": "The size of the clothing variant"
+          },
+          "color": {
+            "type": "string",
+            "description": "The color of the clothing variant"
+          },
+          "sku": {
+            "type": "string",
+            "description": "Stock Keeping Unit, a unique identifier for this specific variant"
+          },
+          "stock_quantity": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Quantity currently in stock for this variant"
+          }
+        },
+        "required": ["size", "color", "sku", "stock_quantity"]
+      },
+      "minItems": 1
+    }
+  },
+  "required": ["title", "description", "basePrice", "images", "variants"]
+}
